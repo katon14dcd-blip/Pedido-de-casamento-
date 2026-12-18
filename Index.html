@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Para Sempre ❤️</title>
+
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+    min-height:100vh;
+    background:#030003;
+    color:white;
+    font-family:Georgia,serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow-x:hidden;
+    padding:25px 10px;
+}
+
+#particles {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.spark {
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:#ff00bb;
+    box-shadow:0 0 12px #ff00bb,0 0 25px #ff008c;
+    animation:shine linear infinite;
+}
+
+@keyframes shine {
+    from {transform:translateY(105vh);opacity:0}
+    30% {opacity:1}
+    to {transform:translateY(-10vh);opacity:0}
+}
+
+.container {
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:650px;
+    padding:25px 10px;
+}
+
+h1 {
+    color:#ff65b5;
+    font-size:clamp(28px,7vw,46px);
+    text-shadow:0 0 15px #ff008c,0 0 40px #ff008c;
+}
+
+.subtitle {
+    margin-top:15px;
+    color:#ffc1df;
+    font-size:17px;
+}
+
+.rings {
+    font-size:75px;
+    margin:25px 0;
+    filter:drop-shadow(0 0 15px #ffd700);
+    animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% {transform:translateY(-12px)}
+}
+
+/* ROSAS */
+
+.garden {
+    height:210px;
+    position:relative;
+    margin:20px auto;
+    max-width:500px;
+    overflow:hidden;
+}
+
+.flower {
+    position:absolute;
+    bottom:0;
+    width:105px;
+    height:190px;
+    transform-origin:bottom;
+    animation:grow 3s ease-out forwards;
+}
+
+.flower:nth-child(1) {left:5%;animation-delay:.2s}
+.flower:nth-child(2) {left:34%;animation-delay:1s}
+.flower:nth-child(3) {left:65%;animation-delay:1.7s}
+
+@keyframes grow {
+    from {transform:scaleY(0)}
+    to {transform:scaleY(1)}
+}
+
+.stem {
+    fill:none;
+    stroke:#278b36;
+    stroke-width:5;
+    stroke-linecap:round;
+}
+
+.leaf {
+    fill:#167c32;
+    stroke:#52bb50;
+    stroke-width:1.5;
+}
+
+.petals {
+    transform-origin:50px 65px;
+    animation:bloom 2s ease-out 2s both;
+}
+
+@keyframes bloom {
+    from {transform:scale(.05)}
+    to {transform:scale(1)}
+}
+
+.question {
+    font-size:clamp(24px,5vw,36px);
+    line-height:1.5;
+    margin:25px 0;
+    text-shadow:0 0 15px #ff168b;
+}
+
+button {
+    border:1px solid #ff70b9;
+    padding:15px 24px;
+    border-radius:40px;
+    color:white;
+    background:linear-gradient(45deg,#a90058,#ff168b);
+    box-shadow:0 0 20px #ff008c;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:8px;
+    transition:.3s;
+}
+
+button:hover {
+    transform:scale(1.07);
+    box-shadow:0 0 35px #ff008c;
+}
+
+#surpresa {
+    display:none;
+    margin:25px auto;
+    max-width:500px;
+    color:#ffb5d8;
+    font-size:21px;
+    line-height:1.7;
+    animation:appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:scale(.7)}
+    to {opacity:1;transform:scale(1)}
+}
+
+#dataBox {
+    display:none;
+    margin-top:25px;
+    padding:20px 12px;
+    border:1px solid #ff168b;
+    border-radius:20px;
+    background:rgba(255,0,140,.07);
+    box-shadow:0 0 20px #8e0052;
+}
+
+#dataBox h2 {
+    color:#ff80bd;
+    margin-bottom:15px;
+    font-size:23px;
+}
+
+input[type="date"] {
+    display:block;
+    width:100%;
+    max-width:280px;
+    margin:15px auto;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid #ff168b;
+    background:#170714;
+    color:white;
+    font-size:16px;
+    color-scheme:dark;
+}
+
+#confirmacao {
+    color:#ff9acb;
+    margin-top:15px;
+    font-size:19px;
+}
+
+.heart {
+    position:fixed;
+    bottom:-40px;
+    z-index:5;
+    pointer-events:none;
+    animation:heartUp 5s linear forwards;
+}
+
+@keyframes heartUp {
+    to {
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+footer {
+    margin-top:30px;
+    color:#bd6697;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<main class="container">
+
+<h1>Uma pergunta especial...</h1>
+
+<p class="subtitle">
+Para a mulher que escolhi para toda a minha vida.
+</p>
+
+<div class="rings">💍💍</div>
+
+<div class="garden">
+
+<!-- ROSA 1 -->
+<svg class="flower" viewBox="0 0 100 190">
+    <path class="stem" d="M50 185 Q42 130 52 65"/>
+    <path class="leaf" d="M47 140 Q10 115 18 145 Q30 163 47 140"/>
+    <path class="leaf" d="M49 115 Q83 85 82 119 Q73 137 49 115"/>
+    <g class="petals">
+        <path fill="#650018" d="M50 65 C5 50 22 0 50 15 C78 0 95 50 50 65"/>
+        <path fill="#a80024" d="M50 60 C15 42 35 8 50 25 C70 5 90 45 50 60"/>
+        <path fill="#e00035" d="M50 55 C25 42 39 20 50 31 C65 17 78 43 50 55"/>
+        <path fill="#ff385c" d="M50 50 C38 42 43 30 50 35 C60 28 66 45 50 50"/>
+        <path fill="#8b001d" d="M50 55 Q20 45 30 30 Q40 45 50 55"/>
+    </g>
+</svg>
+
+<!-- ROSA 2 -->
+<svg class="flower" viewBox="0 0 100 190">
+    <path class="stem" d="M50 185 Q60 120 50 65"/>
+    <path class="leaf" d="M51 140 Q85 112 85 143 Q75 161 51 140"/>
+    <path class="leaf" d="M52 115 Q18 85 17 118 Q29 137 52 115"/>
+    <g class="petals">
+        <path fill="#650018" d="M50 65 C5 50 22 0 50 15 C78 0 95 50 50 65"/>
+        <path fill="#b00025" d="M50 60 C15 42 35 8 50 25 C70 5 90 45 50 60"/>
+        <path fill="#ec1740" d="M50 55 C25 42 39 20 50 31 C65 17 78 43 50 55"/>
+        <path fill="#ff4967" d="M50 50 C38 42 43 30 50 35 C60 28 66 45 50 50"/>
+    </g>
+</svg>
+
+<!-- ROSA 3 -->
+<svg class="flower" viewBox="0 0 100 190">
+    <path class="stem" d="M50 185 Q45 125 50 65"/>
+    <path class="leaf" d="M49 140 Q15 112 15 145 Q30 162 49 140"/>
+    <path class="leaf" d="M50 112 Q82 87 84 115 Q74 140 50 112"/>
+    <g class="petals">
+        <path fill="#680018" d="M50 65 C5 50 22 0 50 15 C78 0 95 50 50 65"/>
+        <path fill="#ba002b" d="M50 60 C15 42 35 8 50 25 C70 5 90 45 50 60"/>
+        <path fill="#ed1740" d="M50 55 C25 42 39 20 50 31 C65 17 78 43 50 55"/>
+        <path fill="#ff4967" d="M50 50 C38 42 43 30 50 35 C60 28 66 45 50 50"/>
+    </g>
+</svg>
+
+</div>
+
+<div class="question">
+Ana Carolina,<br>
+você aceita se casar comigo? ❤️
+</div>
+
+<div id="buttons">
+    <button onclick="aceitar()">SIM, EU ACEITO! ❤️</button>
+    <button onclick="aceitar()">CLARO QUE SIM! 💍</button>
+</div>
+
+<div id="surpresa">
+
+    <h2>ELA DISSE SIM! ❤️</h2>
+
+    Quero você como minha esposa,
+    minha companheira e meu amor.
+    <br>
+    Que esse seja o começo de uma
+    eternidade ao seu lado.
+    <br>
+    Hoje, amanhã e para sempre. 💍
+
+    <div id="dataBox">
+
+        <h2>💍 Vamos escolher nosso dia?</h2>
+
+        <p>Qual será a data do nosso casamento?</p>
+
+        <input type="date" id="dataCasamento">
+
+        <<button onclick="guardarData()">
+    ADICIONAR AO GOOGLE AGENDA ❤️
+        </button>
+      
+        <div id="confirmacao"></div>
+
+    </div>
+
+</div>
+
+<footer>
+Feito com amor, especialmente para você. ❤️
+</footer>
+
+</main>
+
+<script>
+const particles = document.getElementById("particles");
+
+for(let i=0;i<85;i++){
+    const s=document.createElement("div");
+    s.className="spark";
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=(3+Math.random()*7)+"s";
+    s.style.animationDelay=Math.random()*8+"s";
+    particles.appendChild(s);
+}
+
+function aceitar(){
+
+    document.getElementById("buttons").style.display="none";
+    document.getElementById("surpresa").style.display="block";
+    document.getElementById("dataBox").style.display="block";
+
+    document.querySelector("h1").innerHTML="ELA DISSE SIM! ❤️";
+
+    const hoje=new Date();
+    const localHoje=new Date(
+        hoje.getTime()-hoje.getTimezoneOffset()*60000
+    ).toISOString().split("T")[0];
+
+    document.getElementById("dataCasamento").min=localHoje;
+
+    for(let i=0;i<80;i++){
+        setTimeout(()=>{
+            const h=document.createElement("div");
+            h.className="heart";
+            h.innerHTML=["❤️","💖","💕","💗","💍"][
+                Math.floor(Math.random()*5)
+            ];
+            h.style.left=Math.random()*100+"vw";
+            h.style.fontSize=(20+Math.random()*25)+"px";
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(),5000);
+        },i*70);
+    }
+}
+
+
+function guardarData() {
+
+    const data = document.getElementById("dataCasamento").value;
+
+    if (!data) {
+        alert("Escolha a data do nosso casamento! ❤️");
+        return;
+    }
+
+    const inicio = data.replace(/-/g, "");
+
+    const titulo = encodeURIComponent(
+        "Nosso Casamento ❤️💍"
+    );
+
+    const descricao = encodeURIComponent(
+        "O início do nosso para sempre. ❤️\n\n" +
+        "Um dia especial para celebrar nosso amor."
+    );
+
+    const url =
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + titulo +
+        "&dates=" + inicio + "/" + inicio +
+        "&details=" + descricao;
+
+    window.open(url, "_blank");
+
+    document.getElementById("confirmacao").innerHTML =
+        "❤️ Nossa data está pronta para ser adicionada ao Google Agenda!";
+}
+
+</script>
+
+</body>
+</html>
